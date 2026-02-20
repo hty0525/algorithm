@@ -54,7 +54,9 @@ X, Y의 짝꿍은 321입니다. 따라서 "321"을 return합니다.
 //     .join("");
 //   return answer.length === 0 ? "-1" : Number(answer) === 0 ? "0" : answer;
 // }
+// 위에거는 시간초과가 자꾸 났음 왜그럴까... 어디서 문제일까
 
+// 아래거는 다른사람의 풀이를 보고 함
 function solution(X, Y) {
   let XAry = [...X];
   let YAry = [...Y];
@@ -66,7 +68,6 @@ function solution(X, Y) {
   }
   if (answer === "") return "-1";
   if (Number(answer) === 0) return "0";
-
   return [...answer].sort((a, b) => b - a).join("");
 }
 console.log(solution("10033123", "203045"));
