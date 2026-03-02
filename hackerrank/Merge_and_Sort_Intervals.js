@@ -54,28 +54,55 @@
 
 // 5 10
 
-function mergeHighDefinitionIntervals(intervals) {
-  const solution = [];
-  intervals.sort((a, b) => a[0] - b[0]);
-  intervals.forEach((interval, index) => {
-    if (index === 0) {
-      solution.push(interval);
-    } else {
-      const lastInterval = solution[solution.length - 1];
-      const currentInterval = interval;
-      if (lastInterval[1] >= currentInterval[0]) {
-        solution[solution.length - 1][1] = Math.max(
-          currentInterval[1],
-          lastInterval[1],
-        );
-      } else {
-        solution.push(interval);
-      }
-    }
-  });
+// [v1] 원본 - sort() + forEach + index 분기
+// function mergeHighDefinitionIntervals(intervals) {
+//   const solution = [];
+//   intervals.sort((a, b) => a[0] - b[0]);
+//   intervals.forEach((interval, index) => {
+//     if (index === 0) {
+//       solution.push(interval);
+//     } else {
+//       const lastInterval = solution[solution.length - 1];
+//       const currentInterval = interval;
+//       if (lastInterval[1] >= currentInterval[0]) {
+//         solution[solution.length - 1][1] = Math.max(
+//           currentInterval[1],
+//           lastInterval[1],
+//         );
+//       } else {
+//         solution.push(interval);
+//       }
+//     }
+//   });
 
-  return solution;
-}
+//   return solution;
+// }
+
+// [v2] 이전 버전 - toSorted() + forEach + 중간 변수
+// function mergeHighDefinitionIntervals(intervals) {
+//   const result = [];
+//   const sortedIntervals = intervals.toSorted((a, b) => a[0] - b[0]);
+
+//   sortedIntervals.forEach((interval, index) => {
+//     if (index === 0) {
+//       result.push(interval);
+//       return;
+//     }
+//     const resultIndex = result.length - 1;
+//     const lastInterval = result[resultIndex];
+//     const currentInterval = interval;
+//     const lastIntervalLastNumber = lastInterval[1];
+//     const currentFirstNumber = currentInterval[0];
+
+//     if (lastIntervalLastNumber >= currentFirstNumber) {
+//       result[resultIndex][1] = Math.max(currentInterval[1], lastInterval[1]);
+//     } else {
+//       result.push(interval);
+//     }
+//   });
+
+//   return result;
+// }
 
 // const intervals = [
 //   [2, 5],
@@ -85,10 +112,29 @@ function mergeHighDefinitionIntervals(intervals) {
 // console.log(mergeHighDefinitionIntervals(intervals)); // [ [1,10] ]
 
 const intervals = [
+  [8, 10],
   [1, 3],
   [2, 6],
-  [8, 10],
   [15, 18],
 ];
+
+// [v3] 최적화 - toSorted() + for문 + 참조 직접 뮤테이션
+function mergeHighDefinitionIntervals(intervals) {
+  const sortedIntervals = intervals.toSorted((a, b) => a[0] - b[0]);
+  const result = [sortedIntervals[0]];
+
+  for (let i = 1; i < sortedIntervals.length; i++) {
+    const last = result[result.length - 1];
+    const current = sortedIntervals[i];
+
+    if (last[1] >= current[0]) {
+      last[1] = Math.max(last[1], current[1]);
+    } else {
+      result.push(current);
+    }
+  }
+
+  return result;
+}
 
 console.log(mergeHighDefinitionIntervals(intervals)); // [ [ 1, 6 ], [ 8, 10 ], [ 15, 18 ] ]

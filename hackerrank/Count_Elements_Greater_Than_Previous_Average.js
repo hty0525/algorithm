@@ -60,9 +60,8 @@
  * The function accepts INTEGER_ARRAY responseTimes as parameter.
  */
 
-// reduce로 풀기
+// [v1] reduce로 풀기
 // function countResponseTimeRegressions(responseTimes) {
-//   // Write your code here
 //   let count = 0;
 
 //   if (responseTimes.length === 0) {
@@ -86,28 +85,41 @@
 //   return count;
 // }
 
-// for로 풀기
+// [v2] forEach로 풀기 - index 분기 포함
+// function countResponseTimeRegressions(responseTimes) {
+//   let count = 0;
+//   let prevSum = 0;
+
+//   responseTimes.forEach((number, index) => {
+//     if (index === 0) {
+//       prevSum += number;
+//       return;
+//     }
+
+//     if (number > prevSum / index) {
+//       count++;
+//     }
+//     prevSum += number;
+//   });
+
+//   return count;
+// }
+
+// countResponseTimeRegressions([100, 200, 150, 300]);
+
+// [v3] 최적화 - for문, i=1 시작
 function countResponseTimeRegressions(responseTimes) {
-  // Write your code here
   let count = 0;
-  let sum = 0;
+  let prevSum = responseTimes[0] ?? 0;
 
-  for (let i = 0; i < responseTimes.length; i++) {
-    if (i === 0) {
-      sum += responseTimes[i];
-      continue;
+  for (let i = 1; i < responseTimes.length; i++) {
+    if (responseTimes[i] > prevSum / i) {
+      count++;
     }
-
-    const average = sum / i;
-
-    if (responseTimes[i] > average) {
-      count += 1;
-    }
-
-    sum += responseTimes[i];
+    prevSum += responseTimes[i];
   }
 
   return count;
 }
 
-countResponseTimeRegressions([100, 200, 150, 300]);
+console.log(countResponseTimeRegressions([100, 200, 150, 300]));
