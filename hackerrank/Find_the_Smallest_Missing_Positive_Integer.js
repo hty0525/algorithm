@@ -58,35 +58,71 @@
 
 // 2
 
-function findSmallestMissingPositive(orderNumbers) {
-  // 핵심은 자리바꾸기
-  // 1. 숫자를 해당 숫자의 인덱스에 넣는다.
-  // 2. 숫자가 해당 숫자의 인덱스에 있지 않으면 자리를 바꾼다.
-  // 3. 숫자가 해당 숫자의 인덱스에 있으면 다음 숫자로 넘어간다.
-  for (let i = 0; i < orderNumbers.length; i++) {
-    while (
-      orderNumbers[i] > 0 &&
-      orderNumbers[i] <= orderNumbers.length &&
-      orderNumbers[orderNumbers[i] - 1] !== orderNumbers[i]
-    ) {
-      const targetIndex = orderNumbers[i] - 1;
+// function findSmallestMissingPositive(orderNumbers) {
+//   // 핵심은 자리바꾸기
+//   // 1. 숫자를 해당 숫자의 인덱스에 넣는다.
+//   // 2. 숫자가 해당 숫자의 인덱스에 있지 않으면 자리를 바꾼다.
+//   // 3. 숫자가 해당 숫자의 인덱스에 있으면 다음 숫자로 넘어간다.
+//   for (let i = 0; i < orderNumbers.length; i++) {
+//     while (
+//       orderNumbers[i] > 0 &&
+//       orderNumbers[i] <= orderNumbers.length &&
+//       orderNumbers[orderNumbers[i] - 1] !== orderNumbers[i]
+//     ) {
+//       const targetIndex = orderNumbers[i] - 1;
 
-      [orderNumbers[i], orderNumbers[targetIndex]] = [
-        orderNumbers[targetIndex],
-        orderNumbers[i],
-      ];
+//       [orderNumbers[i], orderNumbers[targetIndex]] = [
+//         orderNumbers[targetIndex],
+//         orderNumbers[i],
+//       ];
+//     }
+//   }
+
+//   for (let i = 0; i < orderNumbers.length; i++) {
+//     if (orderNumbers[i] !== i + 1) {
+//       return i + 1;
+//     }
+//   }
+
+//   return orderNumbers.length + 1;
+// }
+
+// 복습
+
+// 자리를 바꿔줘야 함 근데 원본 배열을 건드려서 메모리 소모를 하지 않아야해
+// 자리는 어떤 기준으로 바뀌냐? [3,1,4,-2]; 이런식이면
+// 인덱스가 0인애는 1 ->  1인애는 2 -> 3은 없어 그래서 -2가 그리소 4는 마지막 index 3
+// 이런식으로 하나씩 들어갈거고
+// 결국 -2가 있는 자리에 올 숫자를 반환해줘야 하고
+// 그게 아니라 전부 순서대로 있다면 [1,2,3,4] -> 다음 숫자인 5를 반환해야함
+function findSmallestMissingPositive(numbers) {
+  for (let i = 0; i < numbers.length; i++) {
+    // 숫자와 인덱스 +1이면 올바르니까 반복문 꺼야함
+    // 1보다 작으면 거짓이기에 자리 안바꿈
+    // 마지막하나는 length보다 같거나 작아야함
+    while (
+      numbers[i] > 0 &&
+      numbers[i] <= numbers.length &&
+      numbers[numbers[i] - 1] !== numbers[i] // 중복값이기 방지용으로
+    ) {
+      // 이제 여기서 자리를 바꿔주는데, 새로 할당하면 바뀌는게 사라지기 때문에 말 그대로 자리바꿈 해야함
+      // 어떤 인덱스를 바꿔야하냐 하면 number[i] 가 index보다 1크기 때문에 -1 해주기
+      const targetIndex = numbers[i] - 1;
+
+      [numbers[i], numbers[targetIndex]] = [numbers[targetIndex], numbers[i]];
     }
   }
 
-  for (let i = 0; i < orderNumbers.length; i++) {
-    if (orderNumbers[i] !== i + 1) {
+  for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] !== i + 1) {
       return i + 1;
     }
   }
 
-  return orderNumbers.length + 1;
+  return numbers.length + 1;
 }
 
-const orderNumbers = [3, 4, -1, 1];
+// const orderNumbers = [3, 4, -1, 1];
+const orderNumbers = [1, 1];
 
 console.log(findSmallestMissingPositive(orderNumbers));

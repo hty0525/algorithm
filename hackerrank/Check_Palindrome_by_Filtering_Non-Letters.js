@@ -38,23 +38,23 @@
 
 // 1
 
-function isAlphabeticPalindrome(code) {
-  const letters = code.split('').filter((char) => {
-    return char.match(/[a-zA-Z]/);
-  });
+// function isAlphabeticPalindrome(code) {
+//   const letters = code.split('').filter((char) => {
+//     return char.match(/[a-zA-Z]/);
+//   });
 
-  const lowwerCase = letters.map((char) => char.toLowerCase());
-  const reversed = [...lowwerCase].reverse();
+//   const lowwerCase = letters.map((char) => char.toLowerCase());
+//   const reversed = [...lowwerCase].reverse();
 
-  const lowwerString = lowwerCase.join('');
-  const reversedString = reversed.join('');
+//   const lowwerString = lowwerCase.join('');
+//   const reversedString = reversed.join('');
 
-  return lowwerString === reversedString ? 1 : 0;
-}
+//   return lowwerString === reversedString ? 1 : 0;
+// }
 
-const code = 'A1b2B!a';
+// const code = 'A1b2B!a';
 
-console.log(isAlphabeticPalindrome(code));
+// console.log(isAlphabeticPalindrome(code));
 
 // AI가 추천한 방식
 // function isAlphabeticPalindrome(code) {
@@ -78,4 +78,28 @@ console.log(isAlphabeticPalindrome(code));
 //   }
 
 //   return 1; // 끝까지 무사히 통과하면 통과!
+
 // }
+
+// 복습
+
+function isAlphabeticPalindrome(code) {
+  const letters = code
+    .toLowerCase()
+    .split('')
+    .filter((char) => /^[a-z]+$/.test(char));
+
+  for (let i = 0; i < letters.length / 2; i++) {
+    const left = i;
+    const right = letters.length - i - 1;
+
+    if (letters[left] !== letters[right]) {
+      return 0;
+    }
+  }
+  return 1;
+}
+
+const code = 'A1b2B!a';
+
+console.log(isAlphabeticPalindrome(code));
