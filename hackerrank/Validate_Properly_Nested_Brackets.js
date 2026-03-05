@@ -37,29 +37,61 @@
 
 // 1
 
+// function areBracketsProperlyMatched(code_snippet) {
+//   const snippet = {
+//     '(': ')',
+//     '[': ']',
+//     '{': '}',
+//   };
+
+//   const stack = [];
+
+//   for (const i of code_snippet) {
+//     // ( { [ 이걸 스택에 쌓음
+//     if (i === '(' || i === '{' || i === '[') {
+//       stack.push(i);
+
+//       // 그리고 이걸 만나면 확인후 빼주기
+//     } else if (i === ')' || i === '}' || i === ']') {
+//       // 괄호 만났는데 스택이 비어있으면 짝이 없는거니까 0 반환
+//       if (stack.length === 0) {
+//         return 0;
+//       }
+
+//       const popStack = stack.pop();
+//       // 마찬가지로 Pop한 짝이 안맞으면 0 반환
+//       if (snippet[popStack] !== i) {
+//         return 0;
+//       }
+//     }
+//   }
+
+//   return stack.length === 0 ? 1 : 0;
+// }
+
+// 스택 마지막에 둘어온게 처음으로 나간다
+
 function areBracketsProperlyMatched(code_snippet) {
   const snippet = {
+    '{': '}',
     '(': ')',
     '[': ']',
-    '{': '}',
   };
+
+  const openBrackets = Object.keys(snippet);
+  const closeBrackets = Object.values(snippet);
 
   const stack = [];
 
   for (const i of code_snippet) {
-    // ( { [ 이걸 스택에 쌓음
-    if (i === '(' || i === '{' || i === '[') {
+    if (openBrackets.includes(i)) {
       stack.push(i);
-
-      // 그리고 이걸 만나면 확인후 빼주기
-    } else if (i === ')' || i === '}' || i === ']') {
-      // 괄호 만났는데 스택이 비어있으면 짝이 없는거니까 0 반환
+    } else if (closeBrackets.includes(i)) {
+      // 닫힘이 있는데 스택이 0이면 잘못된 식
       if (stack.length === 0) {
         return 0;
       }
-
       const popStack = stack.pop();
-      // 마찬가지로 Pop한 짝이 안맞으면 0 반환
       if (snippet[popStack] !== i) {
         return 0;
       }
